@@ -1,10 +1,1178 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Test Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud-Based Linux Server Deployment | Niyaz Khan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050816;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated particle background */
+        #particle-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            background: linear-gradient(135deg, #050816, #101b3d, #160d30);
+        }
+
+        /* Moving glowing background effects */
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+            animation: moveGlow 12s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+            background: #2563eb;
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow-two {
+            background: #9333ea;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 3s;
+        }
+
+        @keyframes moveGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 80px) scale(1.3); }
+        }
+
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main card */
+        .card {
+            position: relative;
+            padding: 50px 35px;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.15);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #60a5fa, #c084fc, transparent);
+            animation: lightMove 4s linear infinite;
+        }
+
+        @keyframes lightMove {
+            100% { left: 100%; }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 9px 18px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            border-radius: 30px;
+            color: #93c5fd;
+            font-size: 13px;
+            letter-spacing: 2px;
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(96, 165, 250, 0.1); }
+            50% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.4); }
+        }
+
+        /* Heading */
+        h1 {
+            font-size: clamp(26px, 5vw, 40px);
+            line-height: 1.25;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #60a5fa, #c084fc, #67e8f9);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 5s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        /* Details grid */
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .detail-box {
+            padding: 22px 15px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 15px;
+            transition: 0.3s ease;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .detail-box:nth-child(even) {
+            animation-delay: 1s;
+        }
+
+        .detail-box:hover {
+            transform: translateY(-7px);
+            border-color: #60a5fa;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .label {
+            color: #94a3b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .value {
+            color: #f8fafc;
+            font-size: 17px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .email {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .email:hover {
+            color: #c084fc;
+        }
+
+        /* Technology tags */
+        .tech-section {
+            margin-top: 35px;
+        }
+
+        .tech-section h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+            color: #e2e8f0;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tech {
+            padding: 9px 16px;
+            border-radius: 25px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            color: #bfdbfe;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .tech:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: scale(1.07);
+        }
+
+        /* Hosting status */
+        .hosting {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 13px 22px;
+            border-radius: 30px;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #86efac;
+            font-size: 14px;
+            animation: pulse 3s infinite;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ===== New sections: overview, blueprint, steps ===== */
+        .section {
+            margin-top: 50px;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 22px;
+            text-align: center;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            margin: 10px auto 0;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 650px;
+            margin: 14px auto 26px;
+        }
+
+        /* Overview */
+        .overview-text {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 740px;
+            margin: 16px auto 26px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .overview-card {
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .overview-card:hover {
+            border-color: #60a5fa;
+            transform: translateY(-4px);
+        }
+
+        .overview-card h3 {
+            font-size: 15px;
+            color: #93c5fd;
+            margin-bottom: 8px;
+        }
+
+        .overview-card p {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* Blueprint */
+        .blueprint {
+            padding: 30px 20px;
+            border: 1px dashed rgba(96, 165, 250, 0.35);
+            border-radius: 18px;
+            background-color: rgba(5, 8, 22, 0.55);
+            background-image:
+                linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .node {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 16px 8px;
+            text-align: center;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            border-radius: 14px;
+            transition: 0.3s ease;
+        }
+
+        .node:hover {
+            border-color: #c084fc;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .node .icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .node .name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #f8fafc;
+        }
+
+        .node .desc {
+            margin-top: 4px;
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .connector {
+            flex: 0 0 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Moving arrow */
+        .arrow {
+            position: relative;
+            width: 100%;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                #60a5fa 0 6px,
+                transparent 6px 12px
+            );
+            background-size: 12px 2px;
+            animation: dashMove 0.6s linear infinite;
+        }
+
+        .arrow::after {
+            content: "";
+            position: absolute;
+            right: -2px;
+            top: -4px;
+            border-left: 8px solid #c084fc;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        .arrow::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #67e8f9;
+            box-shadow: 0 0 10px #67e8f9;
+            animation: travel 1.6s linear infinite;
+        }
+
+        @keyframes dashMove {
+            to { background-position: 12px 0; }
+        }
+
+        @keyframes dashMoveV {
+            to { background-position: 0 12px; }
+        }
+
+        @keyframes travel {
+            0%   { left: 0; opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { left: calc(100% - 8px); opacity: 0; }
+        }
+
+        @keyframes travelV {
+            0%   { top: 0; opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { top: calc(100% - 8px); opacity: 0; }
+        }
+
+        .arrow-label {
+            font-family: Consolas, monospace;
+            font-size: 10px;
+            color: #c084fc;
+            white-space: nowrap;
+        }
+
+        .blueprint-title {
+            margin-bottom: 18px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            color: #67e8f9;
+        }
+
+        .blueprint + .blueprint {
+            margin-top: 22px;
+        }
+
+        .loop-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #86efac;
+        }
+
+        .spin {
+            display: inline-block;
+            font-size: 18px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .step {
+            display: flex;
+            gap: 14px;
+            padding: 18px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .step:hover {
+            border-color: #60a5fa;
+            transform: translateY(-4px);
+        }
+
+        .step-num {
+            flex: 0 0 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #9333ea);
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .step-body {
+            min-width: 0;
+        }
+
+        .step h3 {
+            font-size: 15px;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+
+        .step p {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .step code {
+            display: block;
+            margin-top: 8px;
+            padding: 8px 10px;
+            background: rgba(2, 6, 23, 0.8);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 8px;
+            color: #86efac;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* VPC group */
+        .vpc-group {
+            flex: 3 1 0;
+            min-width: 0;
+            padding: 26px 10px 12px;
+            position: relative;
+            border: 2px dashed rgba(103, 232, 249, 0.6);
+            border-radius: 16px;
+            background: rgba(103, 232, 249, 0.05);
+        }
+
+        .vpc-group > .flow { gap: 6px; }
+
+        .vpc-tag {
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            padding: 2px 10px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #67e8f9;
+            background: #0f172a;
+            border: 1px solid rgba(103, 232, 249, 0.6);
+            border-radius: 10px;
+        }
+
+        .vpc-note {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .link-box {
+            display: block;
+            padding: 18px 15px;
+            text-decoration: none;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        .link-box:hover {
+            transform: translateY(-5px);
+            border-color: #c084fc;
+            box-shadow: 0 0 20px rgba(192, 132, 252, 0.2);
+        }
+
+        .link-box .label { margin-bottom: 8px; }
+
+        .link-box .url {
+            color: #93c5fd;
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .step-wide { grid-column: 1 / -1; }
+
+        @media (max-width: 800px) {
+            .vpc-group { flex: none; width: 100%; }
+            .links { grid-template-columns: 1fr; }
+        }
+
+        /* Stack the diagram vertically on tablets and phones */
+        @media (max-width: 800px) {
+            .overview-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .node {
+                flex: none;
+                width: 100%;
+            }
+
+            .connector {
+                flex: none;
+                flex-direction: row;
+                height: 60px;
+                gap: 10px;
+            }
+
+            .arrow {
+                width: 2px;
+                height: 40px;
+                background: repeating-linear-gradient(
+                    180deg,
+                    #60a5fa 0 6px,
+                    transparent 6px 12px
+                );
+                background-size: 2px 12px;
+                animation: dashMoveV 0.6s linear infinite;
+            }
+
+            .arrow::after {
+                right: auto;
+                left: -4px;
+                top: auto;
+                bottom: -2px;
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-top: 8px solid #c084fc;
+                border-bottom: none;
+            }
+
+            .arrow::before {
+                top: 0;
+                left: -3px;
+                animation: travelV 1.6s linear infinite;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 20px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Hello Niyaz!</h1>
-    <p>My AWS Ubuntu Server is working.</p>
+
+    <!-- Animated background -->
+    <canvas id="particle-bg"></canvas>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <!-- Main content -->
+    <main class="container">
+
+        <div class="card">
+
+            <div class="badge">DEVOPS FUNDAMENTALS PROJECT</div>
+
+            <h1>Cloud-Based Linux Server Deployment with GitHub Version Control and Automation</h1>
+
+            <p class="subtitle">
+                A hands-on project demonstrating AWS cloud infrastructure,
+                Apache web hosting, and Git and GitHub version control.
+            </p>
+
+            <!-- Student information -->
+            <div class="details">
+
+                <div class="detail-box">
+                    <div class="label">Name</div>
+                    <div class="value">Niyaz Khan</div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="label">Batch Code</div>
+                    <div class="value">OCT26-A531</div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="label">Date</div>
+                    <div class="value" id="current-date">Loading...</div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="label">Mail ID</div>
+                    <div class="value">
+                        <a class="email" href="mailto:niyaz.kofficials@gmail.com">
+                            niyaz.kofficials@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Project overview -->
+            <section class="section">
+                <h2 class="section-title">Project Overview</h2>
+                <p class="overview-text">
+                    This project deploys a website on AWS cloud infrastructure: an EC2 server inside a custom
+                    VPC, served by the Apache web server. Git and GitHub are used for version control, the Vim editor is
+                    used to write and edit the page on the server, and curl is used to test that the
+                    website responds correctly.
+                </p>
+
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <h3>🎯 Objective</h3>
+                        <p>Host a website on an EC2 server inside an AWS VPC and manage every update with Git and GitHub.</p>
+                    </div>
+                    <div class="overview-card">
+                        <h3>🛠️ What It Covers</h3>
+                        <p>AWS VPC and EC2, Apache web server, Git, GitHub, the curl command and the Vim editor.</p>
+                    </div>
+                    <div class="overview-card">
+                        <h3>✅ Outcome</h3>
+                        <p>A live website on a public IP address, with its code stored and versioned on GitHub.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visual blueprint -->
+            <section class="section">
+                <h2 class="section-title">Project Blueprint</h2>
+                <p class="section-sub">
+                    How the code travels from the developer to the visitor. The moving arrows show the direction of data.
+                </p>
+
+                <!-- Architecture -->
+                <div class="blueprint">
+                    <div class="blueprint-title">System Architecture</div>
+
+                    <div class="flow">
+                        <div class="node">
+                            <div class="icon">💻</div>
+                            <div class="name">Developer</div>
+                            <div class="desc">Writes code and commits changes</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">git push</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">🐙</div>
+                            <div class="name">GitHub</div>
+                            <div class="desc">Stores code and version history</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">git pull</span>
+                        </div>
+
+                        <div class="vpc-group">
+                            <span class="vpc-tag">AWS VPC</span>
+                            <div class="flow">
+                                <div class="node">
+                                    <div class="icon">☁️</div>
+                                    <div class="name">EC2 Instance</div>
+                                    <div class="desc">Server in the VPC public subnet</div>
+                                </div>
+
+                                <div class="connector">
+                                    <div class="arrow"></div>
+                                    <span class="arrow-label">serve</span>
+                                </div>
+
+                                <div class="node">
+                                    <div class="icon">🌐</div>
+                                    <div class="name">Apache</div>
+                                    <div class="desc">Serves files from /var/www/html</div>
+                                </div>
+                            </div>
+                            <div class="vpc-note">Subnet &bull; Route Table &bull; Internet Gateway &bull; Security Group</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">HTTP</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">👤</div>
+                            <div class="name">Visitor</div>
+                            <div class="desc">Opens the site in a browser</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deployment workflow -->
+                <div class="blueprint">
+                    <div class="blueprint-title">Deployment Workflow</div>
+
+                    <div class="flow">
+                        <div class="node">
+                            <div class="icon">✏️</div>
+                            <div class="name">Vim Editor</div>
+                            <div class="desc">Write and edit index.html</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">commit</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">🐙</div>
+                            <div class="name">Git &amp; GitHub</div>
+                            <div class="desc">Push changes to the repository</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">git pull</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">☁️</div>
+                            <div class="name">EC2 in VPC</div>
+                            <div class="desc">Gets the latest code from GitHub</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">serve</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">🌐</div>
+                            <div class="name">Apache</div>
+                            <div class="desc">Serves the page from /var/www/html</div>
+                        </div>
+
+                        <div class="connector">
+                            <div class="arrow"></div>
+                            <span class="arrow-label">curl</span>
+                        </div>
+
+                        <div class="node">
+                            <div class="icon">✅</div>
+                            <div class="name">Verify</div>
+                            <div class="desc">curl checks the site responds</div>
+                        </div>
+                    </div>
+
+                    <div class="loop-note">
+                        <span class="spin">🔄</span>
+                        Repeat for every update: edit, push, pull and verify
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step by step -->
+            <section class="section">
+                <h2 class="section-title">Step-by-Step Implementation</h2>
+                <p class="section-sub">The complete process from creating the server to publishing and testing the website.</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Create a VPC</h3>
+                            <p>Create a VPC with a public subnet, an internet gateway and a route table that sends internet traffic to the gateway.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Launch an EC2 Instance</h3>
+                            <p>Launch the server inside the VPC public subnet. In the security group, allow SSH (22) and HTTP (80).</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Connect Using SSH</h3>
+                            <p>Log in to the server from your computer with the key pair.</p>
+                            <code>ssh -i key.pem ubuntu@54.66.97.109</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h3>Install Apache and Git</h3>
+                            <p>Update the packages and install the web server and version control tool.</p>
+                            <code>sudo apt update &amp;&amp; sudo apt install apache2 git -y</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <h3>Create the Page with Vim</h3>
+                            <p>Open the Vim editor and write the website's index.html file.</p>
+                            <code>sudo vim /var/www/html/index.html</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">6</div>
+                        <div class="step-body">
+                            <h3>Push the Code to GitHub</h3>
+                            <p>Add, commit and push the website files to the GitHub repository.</p>
+                            <code>git add . &amp;&amp; git commit -m "first commit" &amp;&amp; git push</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">7</div>
+                        <div class="step-body">
+                            <h3>Get the Code on the Server</h3>
+                            <p>Clone the repository on the server, and use git pull to fetch later updates.</p>
+                            <code>git clone https://github.com/Iamnk07/Devops-foundamentals-project.git</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">8</div>
+                        <div class="step-body">
+                            <h3>Test with curl</h3>
+                            <p>Check from the terminal that Apache is serving the page.</p>
+                            <code>curl -I http://localhost</code>
+                        </div>
+                    </div>
+                    <div class="step step-wide">
+                        <div class="step-num">9</div>
+                        <div class="step-body">
+                            <h3>Open the Website</h3>
+                            <p>Open the server's public IP in a browser to see the live website.</p>
+                            <code>http://54.66.97.109/</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technologies -->
+            <div class="tech-section">
+
+                <h2>Technologies &amp; Tools</h2>
+
+                <div class="tech-list">
+                    <span class="tech">AWS VPC</span>
+                    <span class="tech">AWS EC2</span>
+                    <span class="tech">Apache</span>
+                    <span class="tech">Git</span>
+                    <span class="tech">GitHub</span>
+                    <span class="tech">curl</span>
+                    <span class="tech">Vim Editor</span>
+                </div>
+
+            </div>
+
+            <!-- Project links -->
+            <div class="links">
+                <a class="link-box" href="http://54.66.97.109/" target="_blank" rel="noopener">
+                    <div class="label">Live Website</div>
+                    <div class="url">http://54.66.97.109/</div>
+                </a>
+                <a class="link-box" href="https://github.com/Iamnk07/Devops-foundamentals-project" target="_blank" rel="noopener">
+                    <div class="label">GitHub Repository</div>
+                    <div class="url">github.com/Iamnk07/Devops-foundamentals-project</div>
+                </a>
+            </div>
+
+            <!-- Hosting message -->
+            <div class="hosting">
+                <span class="status-dot"></span>
+                Hosted on AWS EC2 inside a VPC with Apache
+            </div>
+
+            <footer>
+                DevOps Fundamentals Mini Project
+                <br>
+                Designed &amp; Developed by Niyaz Khan
+                <br>
+                &copy; <span id="current-year"></span> All Rights Reserved
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Show today's date automatically every time the website is opened
+        function updateDate() {
+            const now = new Date();
+
+            document.getElementById("current-date").textContent =
+                now.toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                });
+
+            document.getElementById("current-year").textContent =
+                now.getFullYear();
+        }
+
+        updateDate();
+
+        // Keep the date correct if the page stays open past midnight
+        setInterval(updateDate, 60000);
+
+        // Animated particle network background
+        const canvas = document.getElementById("particle-bg");
+        const ctx = canvas.getContext("2d");
+
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+
+            canvas.style.width = window.innerWidth + "px";
+            canvas.style.height = window.innerHeight + "px";
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const particleCount = Math.min(
+                100,
+                Math.max(35, Math.floor(window.innerWidth / 12))
+            );
+
+            particles = Array.from({ length: particleCount }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+                radius: Math.random() * 2 + 1
+            }));
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            particles.forEach((particle, index) => {
+
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+
+                if (particle.x < 0 || particle.x > window.innerWidth) {
+                    particle.vx *= -1;
+                }
+
+                if (particle.y < 0 || particle.y > window.innerHeight) {
+                    particle.vy *= -1;
+                }
+
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = "#60a5fa";
+                ctx.fill();
+
+                for (let j = index + 1; j < particles.length; j++) {
+
+                    const other = particles[j];
+                    const dx = particle.x - other.x;
+                    const dy = particle.y - other.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particle.x, particle.y);
+                        ctx.lineTo(other.x, other.y);
+                        ctx.strokeStyle = `rgba(96, 165, 250, ${1 - distance / 120})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            animationId = requestAnimationFrame(animateParticles);
+        }
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function startAnimation() {
+            cancelAnimationFrame(animationId);
+            resizeCanvas();
+
+            if (!reduceMotion.matches) {
+                animateParticles();
+            }
+        }
+
+        window.addEventListener("resize", startAnimation);
+
+        if (reduceMotion.addEventListener) {
+            reduceMotion.addEventListener("change", startAnimation);
+        }
+
+        startAnimation();
+    </script>
+
 </body>
 </html>
